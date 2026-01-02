@@ -1,0 +1,19 @@
+flowchart TB
+  __start__(__start__)
+  initialize(initialize)
+  preprocess_query(preprocess_query)
+  generate_query_or_respond(generate_query_or_respond)
+  retrieve(retrieve)
+  rewrite_question(rewrite_question)
+  generate_answer(generate_answer)
+  post_rag_analysis(post_rag_analysis)
+  __end__(__end__)
+  __start__ --> initialize
+  generate_query_or_respond --> |__end__|post_rag_analysis
+  generate_query_or_respond --> |tools|retrieve
+  initialize --> preprocess_query
+  preprocess_query --> generate_query_or_respond
+  retrieve --> |generate_answer|post_rag_analysis
+  retrieve --> rewrite_question
+  rewrite_question --> generate_query_or_respond
+  post_rag_analysis --> __end__

@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Input/Output files
+input.json
+output.json
+*.json
+*.log
+__uipath/
+
+.uipath/
+
+.agent/
+.env
+
